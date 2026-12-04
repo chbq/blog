@@ -676,3 +676,21 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 评论：Giscus（GitHub Discussions），与正文同宽、浅色 */
+.comments {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.comments-title {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.comments .giscus {
+  min-height: 9rem;
+}

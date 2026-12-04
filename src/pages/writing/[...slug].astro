@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from "astro:content";
 
 import ArticleToc from "../../components/ArticleToc.astro";
+import Comments from "../../components/Comments.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   formatWritingDate,
@@ -99,6 +100,8 @@ const showOutline = outline.length >= 2;
       <footer class="article-footer">
         <a href={writingHref(entry)}>回到本文开头 ↑</a>
       </footer>
+
+      <Comments />
     </article>
   </div>
 </BaseLayout>

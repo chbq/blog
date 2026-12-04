@@ -1,0 +1,54 @@
+---
+interface Props {
+  repo?: string;
+  repoId?: string;
+  category?: string;
+  categoryId?: string;
+}
+
+const {
+  repo = "chbq/blog",
+  repoId = "R_kgDOT7cqgg",
+  category = "Announcements",
+  categoryId = "DIC_kwDOT7cqgs4DMom0",
+} = Astro.props;
+
+// 只有拿到 repo-id 与 category-id 才渲染，避免出现一个空的 iframe 容器
+const enabled = Boolean(repoId && categoryId);
+---
+
+{
+  enabled && (
+    <section class="comments" aria-label="评论">
+      <h2 class="comments-title">评论</h2>
+      <div class="giscus" />
+      <noscript>评论需要 JavaScript。</noscript>
+    </section>
+  )
+}
+
+{
+  enabled && (
+    <script is:inline define:vars={{ repo, repoId, category, categoryId }}>
+      (() => {
+        const script = document.createElement("script");
+        script.src = "https://giscus.app/client.js";
+        script.setAttribute("data-repo", repo);
+        script.setAttribute("data-repo-id", repoId);
+        script.setAttribute("data-category", category);
+        script.setAttribute("data-category-id", categoryId);
+        script.setAttribute("data-mapping", "pathname");
+        script.setAttribute("data-strict", "0");
+        script.setAttribute("data-reactions-enabled", "1");
+        script.setAttribute("data-emit-metadata", "0");
+        script.setAttribute("data-input-position", "top");
+        script.setAttribute("data-theme", "light");
+        script.setAttribute("data-lang", "zh-CN");
+        script.setAttribute("data-loading", "lazy");
+        script.crossOrigin = "anonymous";
+        script.async = true;
+        document.querySelector(".giscus")?.appendChild(script);
+      })();
+    </script>
+  )
+}
